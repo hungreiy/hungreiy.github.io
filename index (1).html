@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nor Haizi Azreen, AI and user experience</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f8;--card:#fff;--ink:#171a3a;--mute:#555a7c;--line:#c9cfe3;--acc:#2f46d8;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111430;--card:#1a1e42;--ink:#eef0ff;--mute:#b0b5da;--line:#353b6b;--acc:#9aa9ff;--on:#111430;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111430;--card:#1a1e42;--ink:#eef0ff;--mute:#b0b5da;--line:#353b6b;--acc:#9aa9ff;--on:#111430;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 'Instrument Sans',system-ui,sans-serif}
+main{max-width:62rem;margin:auto;padding:1.5rem}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.08;margin:0 0 .6rem}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800}
+h2{font-size:2rem;margin-top:4rem}
+a{color:var(--acc)}p{max-width:65ch}.mute{color:var(--mute)}
+nav{display:flex;gap:1.25rem;flex-wrap:wrap;margin-bottom:3rem}nav b{margin-right:auto}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.5rem;margin-top:2rem}
+input[type=range]{width:100%;accent-color:var(--acc)}
+#out{border-left:4px solid var(--acc);padding-left:1rem;min-height:6.5rem}
+button{font:600 1rem 'Instrument Sans',sans-serif;background:var(--acc);color:var(--on);border:0;border-radius:8px;padding:.55rem 1rem;cursor:pointer}
+details{border-top:1px solid var(--line);padding:1.2rem 0}
+summary{cursor:pointer;font:600 1.35rem 'Bricolage Grotesque',sans-serif}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.5rem}
+footer{margin:4rem 0 2rem;border-top:2px solid var(--ink);padding-top:1.5rem}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:.9rem 0;border-bottom:1px solid var(--line);z-index:5}
+nav a{text-decoration:none;font-weight:600}
+h1{max-width:18ch}
+h2{border-top:2px solid var(--ink);padding-top:1.5rem;scroll-margin-top:4rem}
+.demo{box-shadow:0 12px 32px -20px var(--acc)}
+.cols>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.2rem}
+button:hover{filter:brightness(1.12)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+input[type=range]{display:block}
+</style></head><body><main>
+<nav><b>Nor Haizi Azreen</b><a href="#prototype">Projects</a><a href="#work">Experience</a><a href="#process">Strengths</a><a href="#contact">Contact</a></nav>
+<h1>I build software and AI that people can understand and trust.</h1>
+<p class="mute">Applying for Senior AI UI/UX Designer. IT professional with 5+ years across data analytics, software development, automation, technology governance and university teaching. PhD candidate in Computer Science at UiTM, awaiting viva (expected graduation 2027), researching explainable and privacy-aware AI. Based in Seremban.</p>
+
+<section class="demo" aria-labelledby="d">
+<h3 id="d">Try it: how an interface should react to AI confidence</h3>
+<label for="c">Model confidence: <b id="v">80%</b></label>
+<input id="c" type="range" min="10" max="99" value="80">
+<div id="out" aria-live="polite"><p id="msg"></p><button id="btn" type="button"></button> <span id="done" class="mute" role="status"></span></div>
+</section>
+
+<h2 id="prototype">Project: AI study companion</h2>
+<p>A concept prototype for video learning. The lesson and answers are scripted samples, with no live AI. The aim is to show each answer with its source, and to say so when there is none.</p>
+<div class="demo">
+<div style="background:var(--ink);color:var(--bg);border-radius:8px;padding:2.5rem 1rem;text-align:center">Sample lesson: Colour contrast<br><b id="time" aria-live="polite">00:00</b></div>
+<p>Ask about this lesson:</p>
+<p style="display:flex;gap:.5rem;flex-wrap:wrap"><button type="button" data-q="0">What is contrast ratio?</button><button type="button" data-q="1">What is the minimum for text?</button><button type="button" data-q="2">Will this be in the exam?</button></p>
+<div aria-live="polite"><p id="ans" class="mute">Choose a question to see the answer.</p><button type="button" id="jump" hidden></button></div>
+</div>
+<h3 style="margin-top:1.5rem">Design decisions</h3>
+<p><b>Source first:</b> answers from the lesson link to a timestamp. <b>Honest limits:</b> a question outside the lesson goes to the instructor. <b>Next step:</b> test with learners to see whether they check sources and notice the limits.</p>
+
+<h2 id="onboarding">Project: onboarding and paywall</h2>
+<p>A concept prototype with sample courses and prices. Learners pick a goal and see a free lesson before any price.</p>
+<div class="demo">
+<p>What would you like to learn?</p>
+<p style="display:flex;gap:.5rem;flex-wrap:wrap"><button type="button" data-g="Design basics">Design</button><button type="button" data-g="Python for beginners">Coding</button><button type="button" data-g="Statistics made clear">Statistics</button></p>
+<div id="plan" hidden><p>Free first lesson: <b id="course"></b></p><p>Then RM29 a month, or RM290 a year (saves RM58). Cancel any time.</p></div>
+</div>
+
+<h2 id="system">Project: design tokens</h2>
+<p>A concept sample showing one set of tokens driving a component. Change them and watch the button.</p>
+<div class="demo">
+<label>Corner radius <input id="rad" type="range" min="0" max="24" value="8"></label>
+<label>Spacing <input id="pad" type="range" min="8" max="24" value="12"></label>
+<p><button type="button" id="sample">Start lesson</button></p>
+<p class="mute" id="tok">radius: 8px, spacing: 12px</p>
+</div>
+
+<h2 id="work">Experience</h2>
+<details open><summary>Clinic management system, An-Nur Specialist Hospital and Clinic (2024)</summary>
+<p>Built and maintained an internal system for patient records, appointments and billing, and gave on-site support to the people using it.</p></details>
+<details><summary>Insurance portals, Great Eastern (2022–2024)</summary>
+<p>Developed and maintained core systems and customer-facing portals, with microservices and CI/CD pipelines. Received internal awards for delivery.</p></details>
+<details><summary>Automation for finance and HR, TAO.net (2024)</summary>
+<p>Designed and deployed UiPath bots that cut manual processing time by more than 70% for key workflows.</p></details>
+<details><summary>Responsive web applications, JSON Technologies (2024–2025)</summary>
+<p>Built web applications with JavaScript frameworks and RESTful APIs.</p></details>
+<details><summary>PhD research: explainable intrusion detection, UiTM</summary>
+<p>An ontology-driven deep learning approach for explainable and privacy-aware intrusion detection in cloud computing.</p></details>
+<details><summary>Finance, governance and teaching (2025–present)</summary>
+<p>Senior Executive, Finance at MIMOS Holdings (current), previously Senior Executive, Governance at MIMOS Berhad. Also a part-time IT lecturer at Limkokwing University, supervising final-year AI and data science projects.</p></details>
+<h2 id="process">What I bring to design</h2>
+<div class="cols">
+<div><h3>Explainable AI</h3><p>Research into making model decisions understandable, using methods such as SHAP and LIME.</p></div>
+<div><h3>Engineering</h3><p>Front-end and back-end experience, so designs can be checked against what is practical to build.</p></div>
+<div><h3>Education</h3><p>Teaching undergraduates gives me a close view of where learners get stuck.</p></div>
+</div>
+<h2>Skills</h2>
+<p>JavaScript, Python, Java, C#, SQL, REST APIs, TensorFlow, PyTorch, SHAP/LIME, Power BI, Tableau, AWS, Azure, Docker, Git, UiPath.</p>
+<h2>Education and certifications</h2>
+<p>PhD in Computer Science, UiTM (awaiting viva, expected graduation 2027). MSc Computer Science, UiTM (2022–2024). BSc (Hons) Statistics, UiTM (2017–2021). UiPath RPA Developer Advanced, AWS Certified Cloud Practitioner, MBOT Graduate Technologist, IEEE Student Member.</p>
+<footer id="contact"><h3>Let’s talk</h3>
+<p>Email: <a href="mailto:hizazrn@gmail.com">hizazrn@gmail.com</a><br>LinkedIn: <a href="https://linkedin.com/in/norhaiziazreen" target="_blank" rel="noopener">linkedin.com/in/norhaiziazreen</a></p></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function show(){const n=+$('c').value;$('v').textContent=n+'%';$('done').textContent='';
+const s=n>=75?['This is explained at 04:12 in Lesson 3: contrast comes from lightness difference.','Jump to 04:12']:n>=45?['I think Lesson 3 covers this, but please check the clip before relying on it.','Preview clip']:['I couldn’t find this in the course. Your instructor can answer it.','Ask instructor'];
+$('msg').textContent=s[0];$('btn').textContent=s[1]}
+$('c').oninput=show;$('btn').onclick=()=>$('done').textContent='This is a demo only.';show();
+const qa=[['It compares how light two colours are, from 1:1 to 21:1.','01:20'],['For normal-size text, WCAG level AA asks for at least 4.5:1.','02:45'],['This lesson does not say. Please ask your instructor.','']];
+let at='';
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const [a,t]=qa[b.dataset.q];at=t;$('ans').textContent=a;$('jump').hidden=!t;$('jump').textContent='Jump to '+t});
+$('jump').onclick=()=>$('time').textContent=at;
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{$('course').textContent=b.dataset.g;$('plan').hidden=false});
+const tk=()=>{const r=$('rad').value+'px',p=$('pad').value+'px';$('sample').style.borderRadius=r;$('sample').style.padding=p;$('tok').textContent='radius: '+r+', spacing: '+p};
+$('rad').oninput=$('pad').oninput=tk;tk();
+</script>
+</body></html>
